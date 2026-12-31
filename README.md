@@ -29,6 +29,14 @@ In Claude Code:
 
 Restart Claude Code. Then ask which skills start with `gis`. You should see all five.
 
+## How it works
+
+- **Read only the cards you need:** loading about 200 cards would fill Claude's memory. Claude starts at the [topic list](knowledge/INDEX.md), opens one topic's index, then reads a few cards ([`gis-advisor`](skills/gis-advisor/SKILL.md)).
+- **Reviews send helpers to read:** [`gis-review`](skills/gis-review/SKILL.md) picks topics that match your project and hands the cards to up to 3 [helper agents](agents/gis-auditor.md) that can only read and search. The main conversation gets a table of findings.
+- **Cards say how to check for the problem:** most have the same six parts, including how to detect it in code, and each is marked with an evidence level. [This card about missing values](knowledge/05-color/05-04-null-is-not-zero-color.md) is an example.
+- **One place for defaults:** advice can drift when each file repeats it. The default base map and other choices are written in [`DEFAULTS.md`](knowledge/DEFAULTS.md), and several skills point to it.
+- **A script checks claims:** [`check_system.py`](skills/gis-system/scripts/check_system.py) rejects an issue map that marks something as observed without a source or dataset behind it.
+
 ## Before you use it
 
 - **Claude Code charges by use.** Larger tasks, such as a full review, use more.

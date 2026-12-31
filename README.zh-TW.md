@@ -169,6 +169,14 @@ gis-workshop（時限內：真實資料 → 本機地圖（靜態里程碑）→
 
 換用較小的模型會便宜很多，但沒有實測品質；建議先用同一題比較看看。
 
+## 怎麼做到的
+
+- **只讀需要的卡：** 一次載入約 200 張卡會塞滿 Claude 的記憶。Claude 先看[卡片總目錄](knowledge/INDEX.md)，再打開一個主題的索引，最後只讀幾張卡（[`gis-advisor`](skills/gis-advisor/SKILL.md)）。
+- **檢查時派幫手讀卡：** [`gis-review`](skills/gis-review/SKILL.md) 挑出和你專案有關的主題，把卡片交給最多 3 個只能讀取和搜尋的[子代理](agents/gis-auditor.md)，主對話只收查到的結果表。
+- **卡片寫明怎麼查出問題：** 多數卡片是同樣六段，其中一段教你在程式裡找出問題，每張都標證據等級。可以看[缺值畫法這張卡](knowledge/05-color/05-04-null-is-not-zero-color.md)。
+- **預設值只寫一處：** 每個檔案各寫一份，久了會互相矛盾。預設底圖等選擇寫在 [`DEFAULTS.md`](knowledge/DEFAULTS.md)，多個 skill 指向它。
+- **用腳本檢查說法：** 議題關係圖把某件事標成「有觀測到」，卻沒有來源或資料集支持時，[`check_system.py`](skills/gis-system/scripts/check_system.py) 會報錯。
+
 ## 貢獻方式
 
 
